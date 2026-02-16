@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qec-playground"
+version = "0.1.0"
+description = "Quantum Error Correction Playground: repetition codes + surface code toy model (Stim) + MWPM (PyMatching)"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy>=1.26",
+  "matplotlib>=3.8",
+  "pytest>=8.0",
+  "stim>=1.12",
+  "pymatching>=2.0",
+]
+
+[project.scripts]
+qec = "qec.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
